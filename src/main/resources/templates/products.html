@@ -124,6 +124,15 @@
             background:#25D366;
             border:none;
         }
+        @media (max-width:768px){
+
+            .details-btn,
+            .whatsapp-btn{
+                font-size:14px;
+                padding:8px;
+            }
+
+        }
 
     </style>
 
@@ -218,7 +227,7 @@
 
     <div class="row">
 
-        <div class="col-lg-3 col-md-4 col-sm-6 mb-4"
+        <div class="col-lg-3 col-md-4 col-6 mb-4"
              th:each="product : ${products}">
 
             <div class="card product-card shadow">
