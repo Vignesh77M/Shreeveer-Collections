@@ -90,29 +90,8 @@
             background:#c29d2e;
         }
 
-        @media (max-width: 768px) {
 
-            .brand-title,
-            .hero h1{
-                font-size: 42px !important;
-                letter-spacing: 2px !important;
-            }
 
-            .hero p{
-                font-size: 16px !important;
-            }
-
-        }
-        @media (max-width: 768px){
-
-            .navbar-brand{
-                font-size: 18px !important;
-                letter-spacing: 1px !important;
-                white-space: normal;
-                text-align:center;
-            }
-
-        }
         .hero{
             height:90vh;
             background:linear-gradient(rgba(0,0,0,0.5),
@@ -218,20 +197,112 @@
             background:#f8f5f0;
         }
 
+        /* ===========================
+   MOBILE OPTIMIZATION
+   =========================== */
+
         @media (max-width:768px){
 
+            .navbar-brand{
+                font-size:20px !important;
+                letter-spacing:2px !important;
+                width:100%;
+                text-align:center;
+            }
+
+            .navbar .container{
+                padding:10px;
+            }
+
+            .search-box{
+                width:100% !important;
+            }
+
+            .search-btn{
+                width:100%;
+                margin-top:8px;
+            }
+
+            .hero-title{
+                font-size:34px !important;
+                letter-spacing:2px !important;
+                line-height:1.2;
+            }
+
+            .hero-subtitle{
+                font-size:14px !important;
+                letter-spacing:2px;
+                padding:0 15px;
+            }
+
+            .btn-warning,
+            .btn-outline-warning{
+                width:90%;
+                margin:8px auto;
+                display:block;
+            }
+
             .carousel-item img{
-                max-height:350px;
-                object-fit:contain;
+                max-height:260px !important;
+                object-fit:cover !important;
+            }
+
+            .carousel-caption{
+                bottom:10px;
             }
 
             .carousel-caption h1{
-                font-size:20px !important;
+                font-size:18px !important;
                 letter-spacing:1px !important;
             }
 
             .carousel-caption p{
-                font-size:11px !important;
+                font-size:10px !important;
+            }
+
+            .section-title{
+                font-size:28px !important;
+                letter-spacing:2px !important;
+            }
+
+            .section-subtitle{
+                font-size:12px !important;
+                letter-spacing:2px !important;
+            }
+
+            .category-circle{
+                width:90px !important;
+                height:90px !important;
+            }
+
+            .section-divider{
+                font-size:16px;
+                margin:10px 0;
+            }
+
+            .card{
+                border-radius:20px;
+            }
+
+            .card-img-top{
+                height:220px !important;
+                object-fit:cover;
+            }
+
+            .card-body h5{
+                font-size:18px;
+            }
+
+            .card-body h4{
+                font-size:22px;
+            }
+
+            footer{
+                padding:20px;
+            }
+
+            footer h4{
+                font-size:20px;
             }
         }
 
@@ -412,10 +483,9 @@
         </p>
 
     </div>
-    <br><br>
     <div class="row justify-content-center g-4">
 
-        <div class="col-md-2 text-center">
+        <div class="col-4 col-md-2 text-center">
             <a href="/category/Necklace"
                style="text-decoration:none;color:black;">
                 <img src="/uploads/necklace.png"
@@ -425,7 +495,7 @@
         </div>
 
 
-        <div class="col-md-2 text-center">
+        <div class="col-4 col-md-2 text-center">
             <a href="/category/Chains"
                style="text-decoration:none;color:black;">
                 <img src="/uploads/chain.jpg"
@@ -434,7 +504,7 @@
             </a>
         </div>
 
-        <div class="col-md-2 text-center">
+        <div class="col-4 col-md-2 text-center">
             <a href="/category/Bangles"
                style="text-decoration:none;color:black;">
                 <img src="/uploads/bangle.jpg"
@@ -443,7 +513,7 @@
             </a>
         </div>
 
-        <div class="col-md-2 text-center">
+        <div class="col-4 col-md-2 text-center">
             <a href="/category/Earrings"
                style="text-decoration:none;color:black;">
                 <img src="/uploads/earrings.jpg"
@@ -452,7 +522,7 @@
             </a>
         </div>
 
-        <div class="col-md-2 text-center">
+        <div class="col-4 col-md-2 text-center">
             <a href="/category/Rings"
                style="text-decoration:none;color:black;">
                 <img src="/uploads/ring1.jpg"
@@ -485,7 +555,7 @@
 
     <div class="row">
 
-        <div class="col-lg-3 col-md-4 col-sm-6 mb-4"
+        <div class="col-6 col-md-4 col-lg-3 mb-4"
              th:each="product : ${products}">
 
             <div class="card product-card shadow">
