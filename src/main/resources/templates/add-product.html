@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Product</title>
+    <style>
+
+        body{
+            background:#f8f5f0;
+            font-family:Arial, sans-serif;
+        }
+
+        .form-container{
+            max-width:800px;
+            margin:50px auto;
+        }
+
+        .form-card{
+            background:white;
+            border:none;
+            border-radius:25px;
+            padding:40px;
+            box-shadow:0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .brand-title{
+            font-family:'Cinzel', serif;
+            color:#D4AF37;
+            font-size:32px;
+            font-weight:600;
+            letter-spacing:4px;
+            text-align:center;
+        }
+
+        .brand-subtitle{
+            text-align:center;
+            color:#888;
+            letter-spacing:2px;
+            margin-bottom:30px;
+        }
+
+        .form-label{
+            font-weight:600;
+            color:#333;
+        }
+
+        .form-control,
+        .form-select{
+            border-radius:12px;
+            padding:12px;
+            border:1px solid #ddd;
+        }
+
+        .form-control:focus,
+        .form-select:focus{
+            border-color:#D4AF37;
+            box-shadow:0 0 8px rgba(212,175,55,0.3);
+        }
+
+        .submit-btn{
+            background:#111111;
+            color:#D4AF37;
+            border:none;
+            border-radius:12px;
+            padding:12px 25px;
+            font-weight:bold;
+            width:100%;
+        }
+
+        .submit-btn:hover{
+            background:#D4AF37;
+            color:#111111;
+        }
+
+        .back-btn{
+            border:2px solid #D4AF37;
+            color:#111111;
+            border-radius:12px;
+        }
+
+        .back-btn:hover{
+            background:#D4AF37;
+            color:white;
+        }
+
+
+    </style>
+</head>
+<body>
+
+<h2>Add Jewellery Product</h2>
+
+<div class="container form-container">
+
+    <div class="form-card">
+
+        <h2 class="brand-title">
+            SHREEVEER COLLECTIONS
+        </h2>
+
+        <p class="brand-subtitle">
+            Add New Product
+        </p>
+
+        <form th:action="@{/save-product}" th:object="${product}" method="post" enctype="multipart/form-data">
+
+            Product Name:
+            <input type="text" th:field="*{name}">
+            <br><br>
+
+            Price:
+            <input type="number" th:field="*{price}">
+            <br><br>
+
+            Category:
+            <select th:field="*{category}" class="form-control">
+
+                <option value="Pendant">Pendant</option>
+
+                <option value="Earrings">Earrings</option>
+
+                <option value="Rings">Rings</option>
+
+                <option value="Mangalsutra">Mangalsutra</option>
+
+                <option value="Bangles">Bangles</option>
+
+                <option value="Chains">Chains</option>
+
+                <option value="Necklace">Necklace</option>
+
+                <option value="Accessories">Accessories</option>
+
+            </select>
+            <br><br>
+
+            Image:
+            <input type="file"
+                   name="mediaFiles"
+                   multiple
+                   accept="image/*,video/*">
+            <br><br>
+
+            <label>Description</label>
+
+            <textarea th:field="*{description}"
+                      class="form-control"
+                      rows="5">
+            </textarea>
+            <br><br>
+
+            <button type="submit"
+                    class="btn submit-btn">
+                Save Product
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+</body>
+</html>
