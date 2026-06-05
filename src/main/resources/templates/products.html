@@ -270,9 +270,11 @@
                         <div class="col-6">
 
                             <a th:href="'https://wa.me/918309500916?text=' +
-                                'Hi,%20I%20want%20to%20order:%0A' +
+                                'Hi,%20I%20want%20to%20order:%0A%0A' +
                                 'Product:%20' + ${product.name} +
-                                '%0APrice:%20₹' + ${product.price}"
+                                '%0APrice:%20₹' + ${product.price} +
+                                '%0ACategory:%20' + ${product.category} +
+                                '%0A%0AProduct%20Link:%20https://shreeveer-collections.onrender.com/product/' + ${product.id}"
                                target="_blank"
                                class="btn whatsapp-btn w-100">
 
