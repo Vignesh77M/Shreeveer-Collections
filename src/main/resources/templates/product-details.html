@@ -147,6 +147,35 @@
                 Category:
                 <span th:text="${product.category}"></span>
             </h5>
+            <div th:if="${product.category == 'Rakhi'}" class="mt-3">
+
+                <label class="fw-bold">Quantity</label>
+
+                <div class="d-flex align-items-center mt-2">
+
+                    <button type="button"
+                            class="btn btn-outline-secondary"
+                            onclick="changeQty(-1)">−</button>
+
+                    <input type="number"
+                           id="quantity"
+                           value="1"
+                           min="1"
+                           class="form-control text-center mx-2"
+                           style="width:80px;"
+                           readonly>
+
+                    <button type="button"
+                            class="btn btn-outline-secondary"
+                            onclick="changeQty(1)">+</button>
+
+                </div>
+
+                <p class="text-danger mt-2">
+                    <strong>Price shown is for 1 Rakhi (1 Piece).</strong>
+                </p>
+
+            </div>
 
             <hr>
 
@@ -158,13 +187,8 @@
 
             <hr>
 
-            <a th:href="'https://wa.me/918309500916?text=' +
-                'Hi,%20I%20want%20to%20order:%0A%0A' +
-                'Product:%20' + ${product.name} +
-                '%0APrice:%20₹' + ${product.price} +
-                '%0ACategory:%20' + ${product.category} +
-                '%0A%0AProduct%20Link:%20https://shreeveer-collections.onrender.com/product/' + ${product.id}"
-               target="_blank"
+            <a href="#"
+               id="whatsappBtn"
                class="btn btn-success btn-lg">
 
                 Order On WhatsApp
@@ -176,7 +200,67 @@
     </div>
 
 </div>
+<script th:inline="javascript">
 
+    function changeQty(value){
+
+        let qty = document.getElementById("quantity");
+
+        if(qty){
+
+            let current = parseInt(qty.value);
+
+            current += value;
+
+            if(current < 1){
+                current = 1;
+            }
+
+            qty.value = current;
+        }
+    }
+
+    document.getElementById("whatsappBtn").onclick = function(e){
+
+        e.preventDefault();
+
+        let qty = 1;
+
+        let qtyBox = document.getElementById("quantity");
+
+        if(qtyBox){
+            qty = parseInt(qtyBox.value);
+        }
+
+        let price = [[${product.price}]];
+
+        let total = price * qty;
+
+        let message =
+            `Hi, I want to order.
+
+Product: [[${product.name}]]
+
+Category: [[${product.category}]]
+
+Price: ₹${price}
+
+Quantity: ${qty}
+
+Total: ₹${total}
+
+Product Link:
+https://shreeveer-collections.onrender.com/product/[[${product.id}]]`;
+
+        window.open(
+            "https://wa.me/918309500916?text=" +
+            encodeURIComponent(message),
+            "_blank"
+        );
+
+    };
+
+</script>
 
 
 </body>
