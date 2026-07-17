@@ -22,6 +22,13 @@ public class HomeController {
                         .limit(4)
                         .toList()
         );
+        model.addAttribute(
+                "rakhis",
+                service.getProductsByCategory("Rakhi")
+                        .stream()
+                        .limit(4)
+                        .toList()
+        );
 
         return "index";
     }

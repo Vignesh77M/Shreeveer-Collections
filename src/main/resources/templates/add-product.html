@@ -130,15 +130,20 @@
 
                 <option value="Accessories">Accessories</option>
 
+                <option value="Rakhi">Rakhi</option>
+
             </select>
             <br><br>
 
             Image:
             <input type="file"
+                   id="mediaFiles"
                    name="mediaFiles"
                    multiple
                    accept="image/*,video/*">
             <br><br>
+
+            <div id="fileList"></div>
 
             <label>Description</label>
 
@@ -158,6 +163,76 @@
     </div>
 
 </div>
+<script>
+    const input = document.getElementById("mediaFiles");
+    const fileList = document.getElementById("fileList");
+
+    const dt = new DataTransfer();
+
+    input.addEventListener("change", function () {
+
+        for (let file of input.files) {
+
+            let exists = false;
+
+            for (let i = 0; i < dt.files.length; i++) {
+                if (
+                    dt.files[i].name === file.name &&
+                    dt.files[i].size === file.size
+                ) {
+                    exists = true;
+                    break;
+                }
+            }
+
+            if (!exists) {
+                dt.items.add(file);
+            }
+        }
+
+        input.files = dt.files;
+
+        renderFiles();
+    });
+
+    function renderFiles() {
+
+        fileList.innerHTML = "";
+
+        Array.from(dt.files).forEach((file, index) => {
+
+            const div = document.createElement("div");
+
+            div.innerHTML = `
+            ${file.name}
+            <button type="button" onclick="removeFile(${index})">
+                Remove
+            </button>
+        `;
+
+            fileList.appendChild(div);
+        });
+    }
+
+    function removeFile(index) {
+
+        const newDt = new DataTransfer();
+
+        Array.from(dt.files).forEach((file, i) => {
+            if (i !== index) {
+                newDt.items.add(file);
+            }
+        });
+
+        dt.items.clear();
+
+        Array.from(newDt.files).forEach(file => dt.items.add(file));
+
+        input.files = dt.files;
+
+        renderFiles();
+    }
+</script>
 
 
 </body>

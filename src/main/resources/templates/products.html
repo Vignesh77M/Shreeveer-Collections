@@ -260,6 +260,16 @@
         <a href="/category/Pendant" class="category-btn">PENDANT</a>
         <a href="/category/Mangalsutra" class="category-btn">MANGALSUTRA</a>
         <a href="/category/Accessories" class="category-btn">ACCESSORIES</a>
+        <a href="/category/Rakhi"
+           class="category-btn"
+           style="background:#fff3f3;
+          border:2px solid #d4af37;
+          color:#b22222;
+          font-weight:bold;">
+
+            🌸 RAKHI'S
+
+        </a>
 
     </div>
 
@@ -274,14 +284,20 @@
     </div>
 
 </div>
+
 <div class="container-fluid px-2">
 
     <div class="row g-2">
 
-        <div class="col-6 p-2 mb-3"
+        <div class="col-6 col-md-4 col-lg-3 p-2 mb-3"
              th:each="product : ${products}">
 
             <div class="card product-card shadow">
+                <span
+                        th:if="${product.category == 'Rakhi'}"
+                        class="badge bg-danger">
+                    FESTIVE
+                </span>
 
                 <a th:href="@{/product/{id}(id=${product.id})}">
                     <img th:src="@{'/uploads/' + ${product.image}}"
